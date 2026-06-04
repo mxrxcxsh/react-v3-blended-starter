@@ -39,22 +39,31 @@ interface EditedPost {
 }
 
 export const createPost = async (newPost: NewPostContent) => {
-  const response = await axios.post<Post>('/posts', newPost);
-  return response.data;
+  const { data } = await axios.post<Post>('/posts', newPost);
+  return data;
 };
 
 export const editPost = async (newDataPost: EditedPost) => {
-  const response = await axios.patch<Post>(`/posts/${newDataPost.id}`, newDataPost);
-  return response.data;
+  const { data } = await axios.patch<Post>(`/posts/${newDataPost.id}`, newDataPost);
+  return data;
 };
 
 export const deletePost = async (postId: number) => {
-  const response = await axios.delete<Post>(`/posts/${postId}`);
-  return response.data;
+  const { data } = await axios.delete<Post>(`/posts/${postId}`);
+  return data;
 };
 
-export const fetchPostById = async () => {};
+export const fetchPostById = async (postId: number): Promise<Post> => {
+  const { data } = await axios.get<Post>(`/posts/${postId}`);
+  return data;
+};
 
-export const fetchUsers = async () => {};
+export const fetchUsers = async (): Promise<User[]> => {
+  const { data } = await axios.get<User[]>('/users');
+  return data;
+};
 
-export const fetchUserById = async () => {};
+export const fetchUserById = async (userId: number): Promise<User> => {
+  const { data } = await axios.get<User>(`/users/${userId}`);
+  return data;
+};
